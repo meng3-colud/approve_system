@@ -1,0 +1,89 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name:  permission-approve-system
+  datasource:
+    url: jdbc:mysql://localhost:3306/approval_authority?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: cn.zonewe.permissionapprovesystem.entity
+  configuration:
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    root: info
+    com.yourcompany.yourproject: debug
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  dict:
+    applyTypes:
+      - code: trial
+        name: 试用
+      - code: formal
+        name: 正式
+      - code: permanent
+        name: 永久
+
+    applyStatus:
+      - code: pending
+        name: 待审批
+      - code: approved
+        name: 已通过
+      - code: rejected
+        name: 已驳回
+
+    modules:
+      - code: cmdb
+        name: 资源管理
+      - code: cigc
+        name: 监控服务
+      - code: itil
+        name: 流程服务
+      - code: auto
+        name: 自动化运维
+      - code: report
+        name: 报表服务
+
+    operations:
+      - code: VIEW
+        name: 查看
+      - code: CREATE
+        name: 新增
+      - code: EDIT
+        name: 编辑
+      - code: DELETE
+        name: 删除
+      - code: APPROVE
+        name: 审批
+      - code: DOWNLOAD
+        name: 下载
+
+    perms:
+      - code: APPROVE_HANDLE
+        name: 审批授权
+      - code: USER_MANAGE
+        name: 管理员权限
+      - code: APPLY_VIEW
+        name: 查看授权记录
+      - code: APPLY_CREATE
+        name: 申请授权
+
+
+
+
+
+
+
