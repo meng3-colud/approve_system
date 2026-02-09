@@ -1,4 +1,4 @@
-package cn.zonewe.permissionapprovesystem.common;
+package cn.zonewe.permissionapprovesystem.vo;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

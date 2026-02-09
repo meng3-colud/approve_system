@@ -5,7 +5,7 @@ spring:
   application:
     name:  permission-approve-system
   datasource:
-    url: jdbc:mysql://localhost:3306/approval_authority?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false
+    url: jdbc:mysql://localhost:3306/approval_authority?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
     username: root
     password: 123456
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -57,7 +57,7 @@ app:
       - code: report
         name: 报表服务
 
-    operations:
+    applyOperations:
       - code: VIEW
         name: 查看
       - code: CREATE
@@ -80,6 +80,13 @@ app:
         name: 查看授权记录
       - code: APPLY_CREATE
         name: 申请授权
+
+    userOperations:
+      - code: UPDATE
+        name: 更新
+      - code: RESET_PASSWORD
+        name: 重置密码
+
 
 
 

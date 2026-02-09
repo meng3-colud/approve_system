@@ -20,7 +20,39 @@
         <result column="update_user_id" property="updateUserId"/>
     </resultMap>
 
-    <select id="findByName" resultMap="UserMap">
+    <update id="update" parameterType="cn.zonewe.permissionapprovesystem.entity.User">
+        UPDATE user
+        <set>
+            <if test="name != null and name != ''">
+                name = #{updateUser.name},
+            </if>
+
+            <if test="userName != null and userName != ''">
+                user_name = #{updateUser.userName},
+            </if>
+
+            <if test="permCodes != null">
+                perm_codes = #{updateUser.permCodes, typeHandler=cn.zonewe.permissionapprovesystem.mybatis.StringListJsonTypeHandler},
+            </if>
+                update_time = #{updateUser.updateTime}
+                update_user_id = #{updateUser.updateUserId}
+        </set>
+        WHERE id = #{userId}
+    </update>
+
+    <select id="selectByKeyword" resultMap="UserMap">
+        SELECT*
+        FROM user
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (name LIKE CONCAT('%', #{keyword}, '%')
+                OR user_name LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+        </where>
+        ORDER BY id DESC
+    </select>
+
+    <select id="findByUsernameAndPassword"  resultMap="UserMap">
         SELECT
             id,
             name,
@@ -32,8 +64,24 @@
             update_time,
             create_user_id,
             update_user_id
-        FROM user
-        WHERE name = #{name}
-            LIMIT 1
+        FROM `user`
+        WHERE user_name = #{userName}
+          AND password = #{password}
+        LIMIT 1
+    </select>
+    <select id="findById"  resultMap="UserMap">
+        SELECT
+            id,
+            name,
+            user_name,
+            password,
+            perm_codes,
+            operation_codes,
+            create_time,
+            update_time,
+            create_user_id,
+            update_user_id
+        FROM `user`
+        WHERE id = #{userId}
     </select>
 </mapper>

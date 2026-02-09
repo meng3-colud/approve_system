@@ -1,7 +1,7 @@
 package cn.zonewe.permissionapprovesystem.exception;
 
 import cn.zonewe.permissionapprovesystem.common.CommonErrorCode;
-import cn.zonewe.permissionapprovesystem.common.Result;
+import cn.zonewe.permissionapprovesystem.vo.Result;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;

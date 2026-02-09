@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.zonewe.permissionapprovesystem.mapper.ApplyMapper">
+    <resultMap id="ApplyMap" type="cn.zonewe.permissionapprovesystem.entity.Apply">
+        <id column="id" property="id"/>
+        <result column="apply_user_id" property="applyUserId"/>
+        <result column="name" property="name"/>
+        <result column="type" property="type"/>
+
+        <result column="reason" property="reason"/>
+        <result column="status" property="status"/>
+
+        <result column="start_time" property="startTime"/>
+        <result column="end_time" property="endTime"/>
+        <result column="module_codes" property="moduleCodes" typeHandler="cn.zonewe.permissionapprovesystem.mybatis.StringListJsonTypeHandler"/>
+        <result column="operation_codes" property="operationCodes" typeHandler="cn.zonewe.permissionapprovesystem.mybatis.StringListJsonTypeHandler"/>
+        <result column="apply_time" property="applyTime"/>
+    </resultMap>
+    <update id="updateApply" parameterType="cn.zonewe.permissionapprovesystem.entity.Apply">
+        UPDATE apply
+        <set>
+            <if test="name != null and name != ''">
+                name = #{apply.name},
+            </if>
+
+            <if test="reason != null and reason !=''">
+                reason = #{apply.reason},
+            </if>
+
+            <if test="type != null and type !=''">
+                type = #{apply.type},
+            </if>
+
+            <if test="startTime != null and startTIme != ''">
+                start_time = #{apply.startTime},
+            </if>
+
+            <if test="endTime != null and endTime !=''">
+               end_time = #{apply.endTime},
+            </if>
+
+            <if test="moduleCodes != null and moduleCodes !=''">
+                module_codes = #{apply.moduleCodes,typeHandler=cn.zonewe.permissionapprovesystem.mybatis.StringListJsonTypeHandler},
+            </if>
+        </set>
+        WHERE id = #{userId}
+    </update>
+
+    <update id="approve">
+        UPDATE  apply
+        <set> status = #{approveDto.result},
+              operation_codes = #{operationCodes,typeHandler=cn.zonewe.permissionapprovesystem.mybatis.StringListJsonTypeHandler}
+        </set>
+            WHERE id = #{applyId} AND status = 'pending'
+    </update>
+
+    <select id="selectByKeyword" resultType="cn.zonewe.permissionapprovesystem.entity.Apply" resultMap="ApplyMap">
+        SELECT*
+        FROM apply
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (name LIKE CONCAT('%', #{keyword}, '%')
+                OR reason LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+        </where>
+        ORDER BY id DESC
+    </select>
+
+    <select id="selectByKeywordInRecords" resultType="cn.zonewe.permissionapprovesystem.entity.Apply" resultMap="ApplyMap">
+        SELECT*
+        FROM apply
+        <where>
+            status = 'approved'
+            <if test="keyword != null and keyword != ''">
+                AND (name LIKE CONCAT('%', #{keyword}, '%')
+                OR reason LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+        </where>
+        ORDER BY id DESC
+    </select>
+    <select id="selectByKeywordInMine" resultType="cn.zonewe.permissionapprovesystem.entity.Apply" resultMap="ApplyMap">
+        SELECT*
+        FROM apply
+        <where>
+            apply_user_id = #{id}
+            <if test="keyword != null and keyword != ''">
+                AND (name LIKE CONCAT('%', #{keyword}, '%')
+                OR reason LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+        </where>
+        ORDER BY id DESC
+    </select>
+    <select id="findById" resultType="cn.zonewe.permissionapprovesystem.entity.Apply" resultMap="ApplyMap">
+        SELECT
+             id,
+             apply_user_id,
+             name,
+             type,
+             reason,
+             status,
+             start_time,
+             end_time,
+             module_codes,
+             operation_codes,
+             apply_time
+        FROM apply
+        WHERE id = #{applyId}
+    </select>
+
+</mapper>

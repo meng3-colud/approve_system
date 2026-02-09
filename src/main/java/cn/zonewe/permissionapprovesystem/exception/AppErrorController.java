@@ -1,7 +1,7 @@
 package cn.zonewe.permissionapprovesystem.exception;
 
 import cn.zonewe.permissionapprovesystem.common.CommonErrorCode;
-import cn.zonewe.permissionapprovesystem.common.Result;
+import cn.zonewe.permissionapprovesystem.vo.Result;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.boot.webmvc.error.ErrorController;
 import org.springframework.http.HttpStatus;
